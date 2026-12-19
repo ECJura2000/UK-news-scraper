@@ -9,7 +9,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Classify changed files
@@ -22,7 +22,7 @@ jobs:
         run: |
           bash .github/ci-scope.sh --self-test
           bash .github/ci-scope.sh
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
@@ -60,7 +60,7 @@ jobs:
         os: [macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Classify changed files
@@ -73,7 +73,7 @@ jobs:
         run: |
           bash .github/ci-scope.sh --self-test
           bash .github/ci-scope.sh
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         if: steps.scope.outputs.mode == 'full'
         with:
           python-version: "3.13"
@@ -98,7 +98,7 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Classify changed files
@@ -115,7 +115,7 @@ jobs:
         if: steps.scope.outputs.mode == 'full'
       - uses: Swatinem/rust-cache@v2
         if: steps.scope.outputs.mode == 'full'
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         if: steps.scope.outputs.mode == 'full'
         with:
           node-version: "22"
@@ -141,7 +141,7 @@ jobs:
   benchmark:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Classify changed files
@@ -154,7 +154,7 @@ jobs:
         run: |
           bash .github/ci-scope.sh --self-test
           bash .github/ci-scope.sh
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         if: steps.scope.outputs.mode == 'full'
         with:
           python-version: "3.13"

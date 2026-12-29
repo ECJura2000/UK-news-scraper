@@ -485,7 +485,11 @@ def _list_text(value: Any) -> list[str]:
             if value.get(key):
                 return _list_text(value[key])
         return []
-    normalized = clean_text(html.unescape(str(value)))
+    text = str(value).strip()
+    if re.fullmatch(r"https?://[^\s<>]+", text, re.IGNORECASE):
+        # HTML entity decoding can turn a query parameter such as &copy= into ©=.
+        return [text.replace("&amp;", "&")]
+    normalized = clean_text(html.unescape(text))
     return [normalized] if normalized else []
 
 

@@ -3,6 +3,8 @@
 from datetime import UTC, datetime
 from types import SimpleNamespace
 
+import pytest
+
 from UK_news_scraper.models import ParliamentBriefing
 from UK_news_scraper.scrapers.parliament import research_briefings as parliament
 
@@ -21,6 +23,7 @@ def _briefing(source="House of Commons Library"):
     )
 
 
+@pytest.mark.filterwarnings("error::bs4.MarkupResemblesLocatorWarning")
 def test_api_pagination_normalizes_official_record_and_stops_on_old_page(monkeypatch):
     pages = [
         {
@@ -31,6 +34,8 @@ def test_api_pagination_normalizes_official_record_and_stops_on_old_page(monkeyp
                         "date": "2026-09-20",
                         "title": "Online safety",
                         "_about": {"_value": "https://example.org/CBP-1234"},
+                        "pdf": [{"_value": " https://example.org/a.pdf?id=1&amp;copy=2&lang=en "}],
+                        "abstract": "<p>Research &amp; analysis</p>",
                         "topic": [{"_value": "Technology"}],
                         "identifier": "CBP-1234",
                     },
@@ -47,6 +52,9 @@ def test_api_pagination_normalizes_official_record_and_stops_on_old_page(monkeyp
     monkeypatch.setattr(parliament, "get_json", lambda _url, **_kwargs: pages.pop(0))
     records = parliament._fetch_api(SINCE, page_size=2, max_pages=3)
     assert len(records) == 1
+    assert records[0].webpage_url == "https://example.org/CBP-1234"
+    assert records[0].pdf_url == "https://example.org/a.pdf?id=1&copy=2&lang=en"
+    assert records[0].summary == "Research & analysis"
     assert records[0].identifier == "CBP-1234"
     assert records[0].topics == ["Technology"]
     assert records[0].chamber == "House of Commons"

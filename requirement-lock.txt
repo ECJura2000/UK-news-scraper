@@ -6,7 +6,7 @@ charset-normalizer==3.4.7
 curl_cffi==0.15.0
 deep-translator==1.11.4
 et_xmlfile==2.0.0
-feedparser==6.0.12
+feedparser==6.0.14
 googletrans==4.0.2
 h11==0.16.0
 h2==4.4.1
